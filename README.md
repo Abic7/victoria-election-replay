@@ -8,7 +8,7 @@ The replay uses sparse snapshots. Observation times do not establish when indivi
 
 ## Hosting
 
-Publish this directory as the static site root. No build command or server-side runtime is required. Mapbox GL JS loads from Mapbox at runtime and requires internet access and the public token embedded in the page. Configure any token URL restrictions for the deployed site and monitor account usage. The fallback map is available when Mapbox cannot load.
+Deploy this directory with Cloudflare Pages and its Pages Functions. Set the MAPBOX_PUBLIC_TOKEN environment variable to a Mapbox public token in the Pages project before deployment. The function at /api/mapbox-token returns the token to the browser, so it is publicly visible. Mapbox GL JS requires internet access. Check token usage and available URL restrictions. If the token or Mapbox cannot load, the fallback map is shown.
 
 ## Sources
 
@@ -17,4 +17,3 @@ Publish this directory as the static site root. No build command or server-side 
 - Victorian district boundaries, Vicmap Admin (CC BY 4.0): https://discover.data.vic.gov.au/dataset/vicmap-admin-state-assembly-polygon-2022
 
 Individual observations retain source links in the dashboard data where available. Supporting evidence remains in the project folder.
-
